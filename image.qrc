@@ -1,0 +1,25 @@
+<RCC>
+    <qresource prefix="/">
+        <file>images/1111.png</file>
+        <file>images/Call.png</file>
+        <file>images/CHAzhao.png</file>
+        <file>images/CX.png</file>
+        <file>images/FUZHI.png</file>
+        <file>images/gJV.png</file>
+        <file>images/HF.png</file>
+        <file>images/jianqie.png</file>
+        <file>images/LCW.png</file>
+        <file>images/NEWCJ.png</file>
+        <file>images/OOPP.png</file>
+        <file>images/OS.png</file>
+        <file>images/save.png</file>
+        <file>images/TC.png</file>
+        <file>images/TiHuan.png</file>
+        <file>images/XSHH.png</file>
+        <file>images/XYH.png</file>
+        <file>images/ZT.png</file>
+        <file>images/zTAI.png</file>
+        <file>images/ZTT.png</file>
+        <file>images/ZTTT.png</file>
+    </qresource>
+</RCC>

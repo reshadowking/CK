@@ -1,71 +1,41 @@
 cmake_minimum_required(VERSION 3.16)
+project(ChuangKou LANGUAGES CXX)
 
-project(ChuangKou VERSION 0.1 LANGUAGES CXX)
-
-set(CMAKE_AUTOUIC ON)
-set(CMAKE_AUTOMOC ON)
-set(CMAKE_AUTORCC ON)
+set(CMAKE_AUTOUIC ON)  # 自动处理 UI 文件（.ui → ui_*.h）
+set(CMAKE_AUTOMOC ON)  # 自动处理 Qt 元对象系统（Q_OBJECT 等）
+set(CMAKE_AUTORCC ON)  # 自动处理资源文件（.qrc）
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+# 查找 Qt 必需模块（Widgets 用于 UI 组件）
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
-set(PROJECT_SOURCES
-        main.cpp
-        mainwindow.cpp
-        mainwindow.h
-        mainwindow.ui
+# 定义可执行文件，列出所有源文件和头文件（无重复）
+add_executable(ChuangKou
+    main.cpp
+    mainwindow.cpp
+    mainwindow.h
+    mainwindow.ui
+    aboutdialog.cpp
+    aboutdialog.h
+    aboutdialog.ui
+    searchdialog.cpp
+    searchdialog.h
+    searchdialog.ui
+    repalcedialog.cpp
+    repalcedialog.h
+    repalcedialog.ui
+    CodeEditor.cpp
+    CodeEditor.h
+    image.qrc
 )
 
-if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
-    qt_add_executable(ChuangKou
-        MANUAL_FINALIZATION
-        ${PROJECT_SOURCES}
-        res.qrc
-    )
-# Define target properties for Android with Qt 6 as:
-#    set_property(TARGET ChuangKou APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
-#                 ${CMAKE_CURRENT_SOURCE_DIR}/android)
-# For more information, see https://doc.qt.io/qt-6/qt-add-executable.html#target-creation
-else()
-    if(ANDROID)
-        add_library(ChuangKou SHARED
-            ${PROJECT_SOURCES}
-        )
-# Define properties for Android with Qt 5 after find_package() calls as:
-#    set(ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
-    else()
-        add_executable(ChuangKou
-            ${PROJECT_SOURCES}
-        )
-    endif()
-endif()
-
-target_link_libraries(ChuangKou PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
-
-# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
-# If you are developing for iOS or macOS you should consider setting an
-# explicit, fixed bundle identifier manually though.
-if(${QT_VERSION} VERSION_LESS 6.1.0)
-  set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.ChuangKou)
-endif()
-set_target_properties(ChuangKou PROPERTIES
-    ${BUNDLE_ID_OPTION}
-    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
-    MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
-    MACOSX_BUNDLE TRUE
-    WIN32_EXECUTABLE TRUE
+# 关键：指定头文件目录（告诉编译器去哪里找 .h 文件）
+# ${CMAKE_CURRENT_SOURCE_DIR} 是项目根目录（CodeEditor.h 所在目录）
+target_include_directories(ChuangKou PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
-include(GNUInstallDirs)
-install(TARGETS ChuangKou
-    BUNDLE DESTINATION .
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-)
-
-if(QT_VERSION_MAJOR EQUAL 6)
-    qt_finalize_executable(ChuangKou)
-endif()
+# 链接 Qt 库（将 Widgets 模块链接到可执行文件）
+target_link_libraries(ChuangKou PRIVATE Qt6::Widgets)

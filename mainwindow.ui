@@ -31,7 +31,7 @@
      <number>1</number>
     </property>
     <item>
-     <widget class="QPlainTextEdit" name="Textedit"/>
+     <widget class="CodeEditor" name="Textedit"/>
     </item>
    </layout>
   </widget>
@@ -41,7 +41,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>25</height>
+     <height>21</height>
     </rect>
    </property>
    <widget class="QMenu" name="menu">
@@ -76,7 +76,7 @@
     </property>
     <addaction name="actionNEXT"/>
     <addaction name="actionSEELL"/>
-    <addaction name="actioWS"/>
+    <addaction name="actionWS"/>
     <addaction name="actionWColor"/>
     <addaction name="separator"/>
     <addaction name="actionBACKColor"/>
@@ -126,7 +126,7 @@
    <addaction name="actionFIND"/>
    <addaction name="actionTH"/>
    <addaction name="separator"/>
-   <addaction name="actioWS"/>
+   <addaction name="actionWS"/>
    <addaction name="actionSEELL"/>
    <addaction name="actionNEXT"/>
    <addaction name="separator"/>
@@ -135,7 +135,7 @@
   </widget>
   <action name="actionNew">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/NEWCJ.png</normaloff>:/images/NEWCJ.png</iconset>
    </property>
    <property name="text">
@@ -153,7 +153,7 @@
   </action>
   <action name="actionOP">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/OOPP.png</normaloff>:/images/OOPP.png</iconset>
    </property>
    <property name="text">
@@ -171,7 +171,7 @@
   </action>
   <action name="actionSAVE">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/save.png</normaloff>:/images/save.png</iconset>
    </property>
    <property name="text">
@@ -189,7 +189,7 @@
   </action>
   <action name="actionOTSAVE">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/OS.png</normaloff>:/images/OS.png</iconset>
    </property>
    <property name="text">
@@ -207,7 +207,7 @@
   </action>
   <action name="actionEXIT">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/TC.png</normaloff>:/images/TC.png</iconset>
    </property>
    <property name="text">
@@ -225,7 +225,7 @@
   </action>
   <action name="actionFH">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/CX.png</normaloff>:/images/CX.png</iconset>
    </property>
    <property name="text">
@@ -243,7 +243,7 @@
   </action>
   <action name="actionCUTT">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/jianqie.png</normaloff>:/images/jianqie.png</iconset>
    </property>
    <property name="text">
@@ -258,7 +258,7 @@
   </action>
   <action name="actionRE">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/HF.png</normaloff>:/images/HF.png</iconset>
    </property>
    <property name="text">
@@ -276,7 +276,7 @@
   </action>
   <action name="actionCOPY">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/FUZHI.png</normaloff>:/images/FUZHI.png</iconset>
    </property>
    <property name="text">
@@ -294,7 +294,7 @@
   </action>
   <action name="actionPA">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/ZT.png</normaloff>:/images/ZT.png</iconset>
    </property>
    <property name="text">
@@ -312,7 +312,7 @@
   </action>
   <action name="actionFIND">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/CHAzhao.png</normaloff>:/images/CHAzhao.png</iconset>
    </property>
    <property name="text">
@@ -330,7 +330,7 @@
   </action>
   <action name="actionTH">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/TiHuan.png</normaloff>:/images/TiHuan.png</iconset>
    </property>
    <property name="text">
@@ -348,7 +348,7 @@
   </action>
   <action name="actionCALL">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/Call.png</normaloff>:/images/Call.png</iconset>
    </property>
    <property name="text">
@@ -366,7 +366,7 @@
   </action>
   <action name="actionNEXT">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/XYH.png</normaloff>:/images/XYH.png</iconset>
    </property>
    <property name="text">
@@ -381,7 +381,7 @@
   </action>
   <action name="actionSEELL">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/XSHH.png</normaloff>:/images/XSHH.png</iconset>
    </property>
    <property name="text">
@@ -397,9 +397,9 @@
     <enum>QAction::MenuRole::NoRole</enum>
    </property>
   </action>
-  <action name="actioWS">
+  <action name="actionWS">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/ZTT.png</normaloff>:/images/ZTT.png</iconset>
    </property>
    <property name="text">
@@ -447,7 +447,7 @@
   </action>
   <action name="actionGJ">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/gJV.png</normaloff>:/images/gJV.png</iconset>
    </property>
    <property name="text">
@@ -462,7 +462,7 @@
   </action>
   <action name="actionZT">
    <property name="icon">
-    <iconset resource="res.qrc">
+    <iconset resource="image.qrc">
      <normaloff>:/images/zTAI.png</normaloff>:/images/zTAI.png</iconset>
    </property>
    <property name="text">
@@ -487,8 +487,15 @@
    </property>
   </action>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>CodeEditor</class>
+   <extends>QPlainTextEdit</extends>
+   <header location="global">CodeEditor.h</header>
+  </customwidget>
+ </customwidgets>
  <resources>
-  <include location="res.qrc"/>
+  <include location="image.qrc"/>
  </resources>
  <connections/>
 </ui>
